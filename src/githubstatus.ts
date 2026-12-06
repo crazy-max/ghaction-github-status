@@ -65,6 +65,22 @@ export const status = async (): Promise<Status | null> => {
 };
 
 export const summary = async (): Promise<Summary | null> => {
-  const http: httpm.HttpClient = new httpm.HttpClient('ghaction-github-status');
-  return (await http.getJson<Summary>(`https://www.githubstatus.com/api/v2/summary.json`)).result;
+  const http = new httpm.HttpClient('ghaction-github-status');
+  for (let attempt = 0; ; attempt++) {
+    const response = await http.get('https://www.githubstatus.com/api/v2/summary.json', {accept: 'application/json'});
+    const statusCode = response.message.statusCode;
+    if (statusCode >= 200 && statusCode < 300) {
+      const body = await response.readBody();
+      try {
+        return JSON.parse(body);
+      } catch {
+        throw new Error(`GitHub Status API returned invalid JSON for summary.json (HTTP ${statusCode}).`);
+      }
+    }
+    response.message.resume();
+    if (attempt === 2 || ![500, 502, 503, 504].includes(statusCode) || response.message.headers['retry-after']) {
+      throw new Error(`GitHub Status API request to summary.json failed (HTTP ${statusCode}).`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** attempt));
+  }
 };
