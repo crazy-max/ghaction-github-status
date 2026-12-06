@@ -40,6 +40,9 @@ inputs:
   copilot_threshold:
     description: 'Defines threshold for Copilot to fail the job (operational, degraded_performance, partial_outage or major_outage)'
     required: false
+  copilot_ai_model_providers_threshold:
+    description: 'Defines threshold for Copilot AI Model Providers to fail the job (operational, degraded_performance, partial_outage or major_outage)'
+    required: false
 
 runs:
   using: 'node24'

@@ -29,6 +29,7 @@ export enum Component {
   Pages = 'Pages',
   Codespaces = 'Codespaces',
   Copilot = 'Copilot',
+  CopilotAIModelProviders = 'Copilot AI Model Providers',
   Other = 'Other'
 }
 
