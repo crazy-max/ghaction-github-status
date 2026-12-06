@@ -29,7 +29,8 @@ async function run() {
       [Component.Packages, await getComponentStatus('packages_threshold')],
       [Component.Pages, await getComponentStatus('pages_threshold')],
       [Component.Codespaces, await getComponentStatus('codespaces_threshold')],
-      [Component.Copilot, await getComponentStatus('copilot_threshold')]
+      [Component.Copilot, await getComponentStatus('copilot_threshold')],
+      [Component.CopilotAIModelProviders, await getComponentStatus('copilot_ai_model_providers_threshold')]
     ]);
 
     // Global
